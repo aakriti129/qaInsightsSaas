@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: qa-insight
+  profiles:
+    active: dev
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/qainsight}
+      auto-index-creation: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    tags:
+      application: qa-insight
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:YTc4MjFmNzAtZTk4MS00YTJkLWIwMGUtNzYzMjA2NjJmZmQ1LXFhLWluc2lnaHQtc2VjcmV0LWtleS0yMDI0}
+    expiration-ms: ${JWT_EXPIRATION:86400000}
+  flaky:
+    threshold: ${FLAKY_THRESHOLD:0.20}
+    lookback-runs: ${FLAKY_LOOKBACK:10}
+  notification:
+    slack:
+      webhook-url: ${SLACK_WEBHOOK_URL:}
+      enabled: ${SLACK_ENABLED:false}
+
+logging:
+  level:
+    com.qainsight: INFO
+    org.springframework.data.mongodb: WARN
+  pattern:
+    console: "%d{ISO8601} [%thread] [%X{correlationId}] %-5level %logger{36} - %msg%n"

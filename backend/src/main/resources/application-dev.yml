@@ -1,0 +1,9 @@
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/qainsight_dev
+
+logging:
+  level:
+    com.qainsight: DEBUG
+    org.springframework.data.mongodb: DEBUG

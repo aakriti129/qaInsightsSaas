@@ -1,0 +1,62 @@
+{
+  "projectId": "YOUR_PROJECT_ID",
+  "buildId": "build-142",
+  "environment": "QA",
+  "triggeredBy": "jenkins-ci",
+  "startTime": "2026-03-29T10:00:00Z",
+  "endTime": "2026-03-29T10:05:30Z",
+  "testCases": [
+    {
+      "name": "testUserLogin_withValidCredentials",
+      "status": "PASS",
+      "executionTime": 1250,
+      "tags": ["API", "SMOKE"]
+    },
+    {
+      "name": "testUserLogin_withInvalidPassword",
+      "status": "PASS",
+      "executionTime": 830,
+      "tags": ["API", "REGRESSION"]
+    },
+    {
+      "name": "testUserRegistration_duplicateEmail",
+      "status": "FAIL",
+      "executionTime": 2100,
+      "errorMessage": "Expected status 409 but got 500",
+      "stackTrace": "java.lang.AssertionError: Expected status 409 but got 500\n\tat com.example.tests.UserRegistrationTest.testDuplicateEmail(UserRegistrationTest.java:45)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:568)",
+      "tags": ["API", "REGRESSION"]
+    },
+    {
+      "name": "testDashboard_loadsWithinSLA",
+      "status": "PASS",
+      "executionTime": 3400,
+      "tags": ["UI", "E2E"]
+    },
+    {
+      "name": "testCheckout_paymentProcessing",
+      "status": "SKIPPED",
+      "executionTime": 0,
+      "tags": ["UI", "E2E"]
+    },
+    {
+      "name": "testSearch_returnsRelevantResults",
+      "status": "PASS",
+      "executionTime": 950,
+      "tags": ["API", "SMOKE"]
+    },
+    {
+      "name": "testFileUpload_largeFile",
+      "status": "FAIL",
+      "executionTime": 15000,
+      "errorMessage": "Connection timeout after 10000ms",
+      "stackTrace": "java.net.SocketTimeoutException: Connect timed out\n\tat java.net.Socket.connect(Socket.java:600)\n\tat com.example.tests.FileUploadTest.testLargeFile(FileUploadTest.java:78)",
+      "tags": ["API", "REGRESSION"]
+    },
+    {
+      "name": "testNotificationService_sendsEmail",
+      "status": "PASS",
+      "executionTime": 1800,
+      "tags": ["INTEGRATION"]
+    }
+  ]
+}
